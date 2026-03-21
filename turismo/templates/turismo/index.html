@@ -1,0 +1,162 @@
+{% extends 'turismo/base.html' %}
+{% load static %}
+
+{% block title %}Descubra Salvador — Bahia, Brasil{% endblock %}
+
+{% block content %}
+
+  <!-- Header -->
+  <section class="bg-amber-700 text-white py-20 px-6">
+    <div class="max-w-5xl mx-auto">
+      <h1 class="text-5xl font-bold mb-4 leading-tight">Salvador da Bahia</h1>
+      <p class="text-amber-100 text-lg max-w-xl leading-relaxed">
+        “Ela não quer se comparar a Nova York, não quer se comparar a 
+        São Paulo, não quer se comparar com Pequim, não quer se comparar 
+        com coisa nenhuma. Ela é uma identidade.” <br />
+        - <i>Cid Teixeira</i>, jornalista e escritor.
+    </div>
+  </section>
+
+  <!-- Intro -->
+  <section class="max-w-5xl mx-auto px-6 py-14">
+    <h2 class="text-3xl font-bold text-stone-700 mb-4">Por nos visitar?</h2>
+    <p class="text-stone-600 leading-relaxed max-w-2xl">
+      Salvador é uma das cidades mais vibrantes e culturalmente ricas da América Latina.
+      Com mais de 477 anos de história, berço do candomblé, do axé, do acarajé e da capoeira.
+      Suas belas praias pontos turísticos e culinária fazem dela um destino único no mundo.
+    </p>
+  </section>
+
+  <!-- Atrações -->
+  <section id="atracoes" class="bg-stone-100 py-14 px-6">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-3xl font-bold text-stone-700 mb-10">Principais Atrações</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for atracao in atracoes %}
+        <div class="bg-white rounded-lg p-6 border border-stone-200">
+          <h3 class="text-lg font-bold text-stone-800 mt-3 mb-2">{{ atracao.nome }}</h3>
+          <p class="text-stone-500 text-sm leading-relaxed">{{ atracao.descricao }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Vídeo -->
+  <section class="max-w-5xl mx-auto px-6 py-14">
+    <h2 class="text-3xl font-bold text-stone-700 mb-8">Conheça suas Histórias</h2>
+    <div class="aspect-video bg-stone-200 rounded-lg overflow-hidden">
+      <iframe
+        class="w-full h-full"
+        src="https://www.youtube.com/embed/A3uSVKEKAQY?si=IW120V2PBL9HdKQS&rel=0&modestbranding=1"
+        title="Conheca as historias de Salvador"
+        loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen>
+      </iframe>
+    </div>
+    <p class="text-sm text-stone-500 mt-3">
+      Se o vídeo não carregar no seu navegador, abra-o direto no YouTube:
+      <a href="https://www.youtube.com/watch?v=A3uSVKEKAQY" target="_blank" rel="noopener noreferrer" class="text-amber-700 hover:underline">Assistir no YouTube</a>
+    </p>
+  </section>
+
+  <!-- Galeria -->
+  <section class="max-w-5xl mx-auto px-6 py-14">
+    <h2 class="text-3xl font-bold text-stone-700 mb-8">Galeria</h2>
+    <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+      <div class="rounded-lg aspect-video overflow-hidden">
+        <button type="button" class="gallery-trigger w-full h-full" data-full="{% static 'turismo/gustavoboulhosa-sunset-88755_1280.jpg' %}" data-alt="Por do sol em Salvador de fundo ao Elevador Lacerda">
+          <img src="{% static 'turismo/gustavoboulhosa-sunset-88755_1280.jpg' %}" alt="Por do sol em Salvador de fundo ao Elevador Lacerda" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105 cursor-zoom-in">
+        </button>
+      </div>
+      <div class="rounded-lg aspect-video overflow-hidden">
+        <button type="button" class="gallery-trigger w-full h-full" data-full="{% static 'turismo/jecosta-candomble-2341527_1280.jpg' %}" data-alt="Manifestação cultural em Salvador na Lavação do Bonfim">
+          <img src="{% static 'turismo/jecosta-candomble-2341527_1280.jpg' %}" alt="Manifestação cultural em Salvador na Lavação do Bonfim" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105 cursor-zoom-in">
+        </button>
+      </div>
+      <div class="rounded-lg aspect-video overflow-hidden">
+        <button type="button" class="gallery-trigger w-full h-full" data-full="{% static 'turismo/masteroblima-pelorinho-salvador-de-bahia-185518_1280.jpg' %}" data-alt="Vista do Mercado Modelo">
+          <img src="{% static 'turismo/masteroblima-pelorinho-salvador-de-bahia-185518_1280.jpg' %}" alt="Vista do Mercado Modelo" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105 cursor-zoom-in">
+        </button>
+      </div>
+      <div class="rounded-lg aspect-video overflow-hidden">
+        <button type="button" class="gallery-trigger w-full h-full" data-full="{% static 'turismo/pmellocaribe-bahian-food-2400205_1280.jpg' %}" data-alt="Culinária baiana, o famoso acarajé">
+          <img src="{% static 'turismo/pmellocaribe-bahian-food-2400205_1280.jpg' %}" alt="Culinária baiana, o famoso acarajé" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105 cursor-zoom-in">
+        </button>
+      </div>
+      <div class="rounded-lg aspect-video overflow-hidden">
+        <button type="button" class="gallery-trigger w-full h-full" data-full="{% static 'turismo/soel84-salvador-2379443_1280.jpg' %}" data-alt="Vista do centro histórico de Salvador">
+          <img src="{% static 'turismo/soel84-salvador-2379443_1280.jpg' %}" alt="Vista do centro histórico de Salvador" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105 cursor-zoom-in">
+        </button>
+      </div>
+      <div class="rounded-lg aspect-video overflow-hidden">
+        <button type="button" class="gallery-trigger w-full h-full" data-full="{% static 'turismo/tookapic-lighthouse-933705_1280.jpg' %}" data-alt="Farol de Itapuã">
+          <img src="{% static 'turismo/tookapic-lighthouse-933705_1280.jpg' %}" alt="Farol de Itapuã" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105 cursor-zoom-in">
+        </button>
+      </div>
+      <div class="rounded-lg aspect-video overflow-hidden">
+        <button type="button" class="gallery-trigger w-full h-full" data-full="{% static 'turismo/gadini-lighthouse-629209_1280.jpg' %}" data-alt="Praia de Itapuã">
+          <img src="{% static 'turismo/gadini-lighthouse-629209_1280.jpg' %}" alt="Praia de Itapuã" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105 cursor-zoom-in">
+        </button>
+      </div>
+      <div class="rounded-lg aspect-video overflow-hidden">
+        <button type="button" class="gallery-trigger w-full h-full" data-full="{% static 'turismo/alexandergomes2309-farol-da-barra-9741001_1280.jpg' %}" data-alt="Farol da Barra">
+          <img src="{% static 'turismo/alexandergomes2309-farol-da-barra-9741001_1280.jpg' %}" alt="Farol da Barra" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105 cursor-zoom-in">
+        </button>
+      </div>
+      <div class="rounded-lg aspect-video overflow-hidden">
+        <button type="button" class="gallery-trigger w-full h-full" data-full="{% static 'turismo/lagoa-do-abaete-salvador.jpg' %}" data-alt="Lagoa do Abaeté">
+          <img src="{% static 'turismo/lagoa-do-abaete-salvador.jpg' %}" alt="Lagoa do Abaeté" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105 cursor-zoom-in">
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <div id="gallery-modal" class="fixed inset-0 bg-black/80 hidden items-center justify-center p-4 z-50" aria-hidden="true">
+    <button type="button" id="gallery-close" class="absolute top-5 right-5 text-white text-3xl leading-none" aria-label="Fechar">&times;</button>
+    <img id="gallery-modal-image" src="" alt="" class="max-w-full max-h-full rounded-lg shadow-2xl">
+  </div>
+
+  <script>
+    const galleryModal = document.getElementById('gallery-modal');
+    const galleryModalImage = document.getElementById('gallery-modal-image');
+    const galleryClose = document.getElementById('gallery-close');
+    const galleryTriggers = document.querySelectorAll('.gallery-trigger');
+
+    function closeGalleryModal() {
+      galleryModal.classList.add('hidden');
+      galleryModal.classList.remove('flex');
+      galleryModal.setAttribute('aria-hidden', 'true');
+      galleryModalImage.src = '';
+      galleryModalImage.alt = '';
+    }
+
+    galleryTriggers.forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        galleryModalImage.src = trigger.dataset.full;
+        galleryModalImage.alt = trigger.dataset.alt;
+        galleryModal.classList.remove('hidden');
+        galleryModal.classList.add('flex');
+        galleryModal.setAttribute('aria-hidden', 'false');
+      });
+    });
+
+    galleryClose.addEventListener('click', closeGalleryModal);
+
+    galleryModal.addEventListener('click', (event) => {
+      if (event.target === galleryModal) {
+        closeGalleryModal();
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !galleryModal.classList.contains('hidden')) {
+        closeGalleryModal();
+      }
+    });
+  </script>
+
+{% endblock %}

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Descubra Salvador{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    h1, h2, h3 { font-family: 'Playfair Display', serif; }
+  </style>
+</head>
+<body class="bg-stone-50 text-stone-800">
+
+  <!-- Navbar -->
+  <nav class="bg-amber-700 text-white">
+    <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="{% url 'index' %}" class="text-2xl md:text-3xl font-bold tracking-wide" style="font-family: 'Playfair Display', serif; text-shadow: 2px 2px 4px #000;">
+        🌴 Descubra Salvador
+      </a>
+      <div class="flex gap-6 text-sm font-medium">
+        <a href="{% url 'index' %}" class="hover:text-amber-200 transition-colors">Início</a>
+        <a href="{% url 'contato' %}" class="hover:text-amber-200 transition-colors">Contato</a>
+        <a href="{% url 'sobre' %}" class="hover:text-amber-200 transition-colors">Sobre</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page content -->
+  {% block content %}{% endblock %}
+
+  <!-- Footer -->
+  <footer class="bg-stone-800 text-stone-400 text-sm text-center py-6 mt-16">
+    <p>© {% now "Y" %} Descubra Salvador - Projeto SENAI Lauro de Freitas - Por Ciro Mota</p>
+  </footer>
+
+</body>
+</html>

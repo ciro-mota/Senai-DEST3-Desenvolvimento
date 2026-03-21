@@ -1,0 +1,51 @@
+{% extends 'turismo/base.html' %}
+
+{% block title %}Sobre — Descubra Salvador{% endblock %}
+
+{% block content %}
+
+  <!-- Header -->
+  <section class="bg-amber-700 text-white py-16 px-6">
+    <div class="max-w-5xl mx-auto">
+      <p class="text-amber-200 text-sm font-medium uppercase tracking-widest mb-3">Sobre o projeto</p>
+      <h1 class="text-4xl font-bold">Quem somos</h1>
+    </div>
+  </section>
+
+  <!-- Conteúdo -->
+  <section class="max-w-5xl mx-auto px-6 py-14">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+
+      <!-- Sobre o projeto -->
+      <div>
+        <h2 class="text-2xl font-bold text-stone-700 mb-4">Sobre</h2>
+        <p class="text-stone-600 leading-relaxed mb-4">
+          Este site foi desenvolvido como projeto prático da disciplina de Desenvolvimento de Sistemas (Semi)
+          no SENAI Lauro de Freitas. O objetivo é promover Salvador como destino turístico, apresentando
+          suas principais atrações, história e cultura de forma acessível e informativa.
+        </p>
+        <p class="text-stone-600 leading-relaxed">
+          O projeto utiliza <strong>Django</strong> como framework Backend e
+          <strong>Tailwind CSS</strong> para estilização seguindo boas práticas de
+          organização de código e templates.
+        </p>
+      </div>
+
+      <!-- Sobre Salvador -->
+      <div>
+        <h2 class="text-2xl font-bold text-stone-700 mb-4">Sobre Salvador</h2>
+        <p class="text-stone-600 leading-relaxed mb-4">
+          Fundada em 1549 por Tomé de Sousa Salvador foi a primeira capital do Brasil e
+          um dos principais portos do Atlântico durante o período colonial.
+          Hoje é a terceira maior cidade do país com cerca de 2,9 milhões de habitantes.
+        </p>
+        <p class="text-stone-600 leading-relaxed">
+          Reconhecida mundialmente por sua arquitetura, culinária, festas populares, como o 
+          maior carnaval de rua do mundo e pela riqueza
+          de sua herança africana, Salvador é Patrimônio Cultural da Humanidade.
+        </p>
+      </div>
+    </div>
+  </section>
+
+{% endblock %}
