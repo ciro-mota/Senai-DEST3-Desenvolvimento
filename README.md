@@ -2,19 +2,27 @@
 
 Projetado com Django, simples de duas páginas, criado como objetivo da atividade "SA 2: Agência de Turismo", do SENAI Lauro de Freitas do curso de Desenvolvimento de Sistemas.
 
+Este projeto foi desenvolvido em um sistema Linux, algumas instruções podem ser diferentes para serem rodadas nos sistemas Windows.
+
 ## Como rodar
 
 ```bash
-# 1. Instalar ferramenta requerida
+# 1. Instalar o uv
+curl -LsSf https://astral.sh/uv/install.sh | sh
+
+# ou
 pip install uv
 
-# 2. Instalar dependências
+# 2. Instalar dependências contidas no arquivo `pyproject.toml`.
 uv sync
 
 # 3. Verificar Lint
 uv run ruff check
 
-# 4. Rodar o servidor
+# 4. Rodar o servidor com o ambiente do uv
+uv run python manage.py runserver
+
+# ou
 python manage.py runserver
 
 # 5. Acessar no navegador
