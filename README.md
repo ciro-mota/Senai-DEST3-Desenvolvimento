@@ -32,25 +32,56 @@ python manage.py runserver
 http://127.0.0.1:8000/
 ```
 
+### Rodar com Docker
+
+```bash
+# Build e subida do container
+docker compose up --build
+
+# Em background
+docker compose up --build -d
+
+# Parar serviços
+docker compose down
+```
+
 ## Estrutura
 
 ```
-turismo_site/
-├── manage.py
-├── requirements.txt
+descubra-salvador/
+├── .github/
+│   └── workflows/
+│       └── ci-cd.yml
+├── turismo/
+│   ├── static/
+│   ├── templates/
+│   ├── urls.py
+│   └── views.py
 ├── turismo_site/
 │   ├── settings.py
-│   └── urls.py
-└── turismo/
-    ├── views.py
-    ├── urls.py
-    └── templates/
-        └── turismo/
-            ├── base.html  ← navbar + footer
-            ├── index.html ← Página principal (atrações + galeria)
-            ├── sobre.html ← Sobre o projeto e a cidade
-            └── contato.html ← Formulário de contato
+│   ├── urls.py
+│   └── wsgi.py
+├── Dockerfile
+├── docker-compose.yml
+├── manage.py
+├── pyproject.toml
+└── README.md
 ```
+
+## CI/CD
+
+O workflow em `.github/workflows/ci-cd.yml` executa:
+
+1. Instalação de dependências com `uv`.
+2. Validação de código com `ruff`.
+3. Checagem da aplicação com `python manage.py check`.
+4. Build da imagem Docker.
+5. Publicação da imagem no GitHub Container Registry (GHCR) em push para `main`.
+
+Tags publicadas:
+
+- `ghcr.io/<owner>/descubra-salvador:latest`
+- `ghcr.io/<owner>/descubra-salvador:<sha-do-commit>`
 
 ## Páginas
 
