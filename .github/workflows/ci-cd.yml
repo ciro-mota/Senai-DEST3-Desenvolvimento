@@ -1,14 +1,21 @@
 name: CI-CD Pipeline - Descubra Salvador
 
+permissions:
+  contents: write
+  id-token: write
+  packages: write
+  security-events: write
+
 on:
   push:
-    branches: ["main"]
-  pull_request:
-    branches: ["main"]
-
-permissions:
-  contents: read
-  packages: write
+    paths:
+     - 'Dockerfile'
+  workflow_dispatch:
+    inputs:
+      manual_commit_message:
+        description: "Insert manual commit message"
+        type: string
+        required: true
 
 jobs:
   build-test-and-package:
