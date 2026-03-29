@@ -1,6 +1,9 @@
 # Descubra Salvador - Site de Turismo
 
-Projetado com Django, simples de duas páginas, criado como objetivo da atividade "SA 2: Agência de Turismo", do SENAI Lauro de Freitas do curso de Desenvolvimento de Sistemas.
+Projetado com Django do SENAI Lauro de Freitas do curso de Desenvolvimento de Sistemas, criado como objetivo para as atividades:
+
+- SA 2: Agência de Turismo. 
+- SA 3: Computação em nuvem.
 
 Este projeto foi desenvolvido em um sistema Linux, algumas instruções podem ser diferentes para serem rodadas nos sistemas Windows.
 
